@@ -62,7 +62,7 @@ const getContractTemplate = (company: string, clientName: string) => {
       <p style="margin-bottom: 16px; text-indent: 2em;">O presente contrato é regido pelas leis da República Federativa do Brasil. As partes elegem o foro da Comarca de São Paulo/SP para dirimir quaisquer questões oriundas do presente instrumento, com renúncia expressa a qualquer outro, por mais privilegiado que seja.</p>
     </div>
 
-    <div class="contract-footer">
+    <div class="contract-footer" style="position: absolute; bottom: 25mm; left: 20mm; right: 20mm;">
       <p style="margin-bottom: 50px;">Local e data: __________________, ______ de __________________ de 20______</p>
       <div style="display: flex; justify-content: space-around;">
         <div style="text-align: center;">

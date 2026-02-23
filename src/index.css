@@ -97,6 +97,32 @@
   font-size: 12pt;
   line-height: 1.6;
   color: #1a1a1a;
+  position: relative;
+}
+
+/* Page break support for multi-page contracts */
+.document-page .contract-columns {
+  column-count: 2;
+  column-gap: 30px;
+  text-align: justify;
+}
+
+.document-page .contract-footer {
+  position: relative;
+  border-top: 2px solid hsl(215 65% 22%);
+  margin-top: 40px;
+  padding-top: 20px;
+  text-align: center;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+@media print {
+  .document-page {
+    box-shadow: none;
+    margin: 0;
+    page-break-after: always;
+  }
 }
 
 .document-page [contenteditable="true"]:focus {
@@ -116,18 +142,7 @@
   background: hsl(215 25% 97%);
 }
 
-.contract-columns {
-  column-count: 2;
-  column-gap: 30px;
-  text-align: justify;
-}
-
-.contract-footer {
-  border-top: 2px solid hsl(215 65% 22%);
-  margin-top: 40px;
-  padding-top: 20px;
-  text-align: center;
-}
+/* Kept for standalone usage outside .document-page */
 
 .file-drop-zone {
   border: 2px dashed hsl(var(--border));
