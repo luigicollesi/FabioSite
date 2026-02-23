@@ -33,9 +33,24 @@ const ClientDetail = () => {
           <span className="text-foreground font-semibold">{client.company}</span>
         </div>
 
+        {/* File Upload Zones */}
+        <h2 className="text-lg font-semibold text-foreground mb-3">Novo Contrato</h2>
+        <div className="grid grid-cols-2 gap-4 mb-6">
+          <FileDropZone accept=".pdf" label="Arrastar PDF" icon="pdf" />
+          <FileDropZone accept=".xlsx,.xlsm" label="Arrastar Excel (.xlsx, .xlsm)" icon="excel" />
+        </div>
+
+        <Button
+          onClick={() => navigate(`/clients/${id}/editor`)}
+          className="w-full bg-primary text-primary-foreground gap-2"
+        >
+          Próximo
+          <ArrowRight className="h-4 w-4" />
+        </Button>
+
         {/* Contract History */}
         {client.contracts.length > 0 && (
-          <div className="mb-8">
+          <div className="mt-8">
             <h2 className="text-lg font-semibold text-foreground mb-3">Contratos Anteriores</h2>
             <div className="space-y-2">
               {client.contracts.map((contract) => (
@@ -59,21 +74,6 @@ const ClientDetail = () => {
             </div>
           </div>
         )}
-
-        {/* File Upload Zones */}
-        <h2 className="text-lg font-semibold text-foreground mb-3">Novo Contrato</h2>
-        <div className="grid grid-cols-2 gap-4 mb-6">
-          <FileDropZone accept=".pdf" label="Arrastar PDF" icon="pdf" />
-          <FileDropZone accept=".xlsx,.xlsm" label="Arrastar Excel (.xlsx, .xlsm)" icon="excel" />
-        </div>
-
-        <Button
-          onClick={() => navigate(`/clients/${id}/editor`)}
-          className="w-full bg-primary text-primary-foreground gap-2"
-        >
-          Próximo
-          <ArrowRight className="h-4 w-4" />
-        </Button>
       </div>
     </div>
   );
