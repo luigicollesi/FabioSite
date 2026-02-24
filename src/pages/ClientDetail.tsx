@@ -1,7 +1,7 @@
 import { useParams, useNavigate } from 'react-router-dom';
 import { useApp } from '@/contexts/AppContext';
-import { Button } from '@/components/ui/button';
 import FileDropZone from '@/components/FileDropZone';
+import { Button } from '@/components/ui/button';
 import { ArrowRight, FileText, ChevronRight } from 'lucide-react';
 
 const ClientDetail = () => {
@@ -65,6 +65,7 @@ const ClientDetail = () => {
                       <p className="font-medium text-foreground text-sm">{contract.title}</p>
                       <p className="text-xs text-muted-foreground">
                         {new Date(contract.date).toLocaleDateString('pt-BR')}
+                        {contract.modelType ? ` · ${contract.modelType}` : ''}
                       </p>
                     </div>
                   </div>
@@ -74,6 +75,7 @@ const ClientDetail = () => {
             </div>
           </div>
         )}
+
       </div>
     </div>
   );

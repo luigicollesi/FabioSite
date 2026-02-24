@@ -12,7 +12,7 @@ import { toast } from 'sonner';
 
 const ContractFinal = () => {
   const { id, contractId } = useParams<{ id: string; contractId?: string }>();
-  const { getClient, currentEditorContent, addContract, setCurrentEditorContent } = useApp();
+  const { getClient, currentEditorContent, currentModelType, addContract, setCurrentEditorContent, setCurrentModelType } = useApp();
   const navigate = useNavigate();
   const previewRef = useRef<HTMLDivElement>(null);
   const client = getClient(id || '');
@@ -91,10 +91,19 @@ const ContractFinal = () => {
         title: 'Contrato de Prestação de Serviços',
         date: new Date().toISOString().split('T')[0],
         content: currentEditorContent,
+        modelType: currentModelType || 'Modelo não informado',
       });
     }
     setCurrentEditorContent('');
+    setCurrentModelType('');
     navigate(`/clients/${id}`);
+  };
+
+  const handleEditHistory = () => {
+    if (!historyContract) return;
+    setCurrentEditorContent(historyContract.content);
+    setCurrentModelType(historyContract.modelType || '');
+    navigate(`/clients/${id}/editor`);
   };
 
   return (
@@ -171,6 +180,12 @@ const ContractFinal = () => {
 
         {/* Navigation */}
         <div className="flex gap-3">
+          {isHistory && (
+            <Button variant="outline" onClick={handleEditHistory} className="gap-2">
+              <ArrowLeft className="h-4 w-4" />
+              Editar Contrato
+            </Button>
+          )}
           {!isHistory && (
             <Button variant="outline" onClick={() => navigate(`/clients/${id}/editor`)} className="gap-2">
               <ArrowLeft className="h-4 w-4" />

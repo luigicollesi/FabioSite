@@ -9,6 +9,7 @@ import Clients from "./pages/Clients";
 import ClientDetail from "./pages/ClientDetail";
 import ContractEditor from "./pages/ContractEditor";
 import ContractFinal from "./pages/ContractFinal";
+import ModelNew from "./pages/ModelNew";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -28,6 +29,8 @@ const App = () => (
             <Route path="/clients/:id/editor" element={<ContractEditor />} />
             <Route path="/clients/:id/final" element={<ContractFinal />} />
             <Route path="/clients/:id/contract/:contractId" element={<ContractFinal />} />
+            <Route path="/models/new" element={<ModelNew />} />
+            <Route path="/models/:modelId/edit" element={<ModelNew />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </BrowserRouter>

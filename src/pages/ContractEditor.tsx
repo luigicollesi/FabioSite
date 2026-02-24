@@ -7,7 +7,7 @@ import { generateContractBlob, docxBlobToHtml } from '@/lib/contractTemplate';
 
 const ContractEditor = () => {
   const { id } = useParams<{ id: string }>();
-  const { getClient, currentEditorContent, setCurrentEditorContent } = useApp();
+  const { getClient, models, currentEditorContent, setCurrentEditorContent, setCurrentModelType } = useApp();
   const navigate = useNavigate();
   const editorRef = useRef<HTMLDivElement>(null);
   const client = getClient(id || '');
@@ -16,15 +16,23 @@ const ContractEditor = () => {
   useEffect(() => {
     if (client && !currentEditorContent) {
       setLoading(true);
-      generateContractBlob(client.company, client.name)
-        .then((blob) => docxBlobToHtml(blob))
-        .then((html) => {
-          setCurrentEditorContent(html);
-        })
-        .catch((err) => {
-          console.error('Error generating contract template:', err);
-        })
-        .finally(() => setLoading(false));
+      if (models.length > 0) {
+        const randomModel = models[Math.floor(Math.random() * models.length)];
+        setCurrentEditorContent(randomModel.content);
+        setCurrentModelType(randomModel.type);
+        setLoading(false);
+      } else {
+        generateContractBlob(client.company, client.name)
+          .then((blob) => docxBlobToHtml(blob))
+          .then((html) => {
+            setCurrentEditorContent(html);
+            setCurrentModelType('Modelo padrão');
+          })
+          .catch((err) => {
+            console.error('Error generating contract template:', err);
+          })
+          .finally(() => setLoading(false));
+      }
     }
   }, [client]);
 
