@@ -87,8 +87,9 @@ const ContractFinal = () => {
 
   const handleNewContract = () => {
     if (!isHistory) {
+      const modelLabel = currentModelType ? `Contrato ${currentModelType}` : 'Contrato Modelo';
       addContract(client.id, {
-        title: 'Contrato de Prestação de Serviços',
+        title: modelLabel,
         date: new Date().toISOString().split('T')[0],
         content: currentEditorContent,
         modelType: currentModelType || 'Modelo não informado',

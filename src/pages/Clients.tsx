@@ -313,10 +313,12 @@ const Clients = () => {
                         {row.values.map((value, idx) => (
                           <div key={`${row.model}-${idx}`} className="flex items-center justify-center">
                             <div
-                              className="h-10 w-[88px] rounded-md border border-border heat-cell"
+                              className="h-10 w-[88px] rounded-md border border-border heat-cell heat-cell-value"
                               style={{ '--heat': value / maxMatrix } as React.CSSProperties}
                               title={`Uso: ${value}`}
-                            />
+                            >
+                              <span className="heat-cell-label">{value}</span>
+                            </div>
                           </div>
                         ))}
                       </div>
